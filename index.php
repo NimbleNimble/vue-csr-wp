@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Frontend Headless</title>
+    <meta name="description" content="Nimble — Agência digital ágil especializada em marketing, desenvolvimento web e estratégia de marca.">
+    <title>Nimble | Agência Digital</title>
 </head>
 <body>
     <div id="app">

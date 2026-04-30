@@ -13,25 +13,36 @@ const routes = [
 ];
 
 const router = createRouter({
-    history: createWebHistory('/lab/front-wp/'),
+    history: createWebHistory('/'),
     routes: routes
 });
 
 const app = createApp({
     template: `
         <div>
-            <h1>{{ siteName }}</h1>
-            <nav>
-                <router-link to="/">Home</router-link> | 
-                <router-link to="/posts/ola-mundo">Ver Post de Exemplo</router-link>
-            </nav>
+            <header>
+                <h1>{{ siteName }}</h1>
+                <nav>
+                    <router-link to="/">Home</router-link> |
+                    <router-link to="/posts/servicos">Serviços</router-link> |
+                    <router-link to="/posts/sobre">Sobre</router-link> |
+                    <router-link to="/posts/blog">Blog</router-link> |
+                    <router-link to="/posts/contato">Contato</router-link>
+                </nav>
+            </header>
             <hr>
-            <router-view></router-view>
+            <main>
+                <router-view></router-view>
+            </main>
+            <footer>
+                <p>&copy; {{ year }} Nimble. Todos os direitos reservados. | <a href="https://nimblenimble.com" target="_blank">nimblenimble.com</a></p>
+            </footer>
         </div>
     `,
     data() {
         return {
-            siteName: SITE_NAME
+            siteName: SITE_NAME,
+            year: new Date().getFullYear()
         };
     }
 });

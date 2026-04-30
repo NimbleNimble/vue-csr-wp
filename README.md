@@ -1,30 +1,34 @@
-# Headless WordPress PHP Preloader
+# Nimble — Headless WordPress Frontend
 
-This project provides a minimal PHP backend for fetching and serving WordPress post data via the WP REST API, designed for use in headless or decoupled frontends.
+This project provides a Vue.js (CSR) headless frontend integrated with the NimbleNimble.com WordPress backend via the WP REST API.
 
 ## Structure
 
 - `preloader/mainController.php` — Entry point/controller. Orchestrates the request and response.
-- `preloader/mainModel.php` — Contains API request logic (e.g., fetch post by slug).
+- `preloader/mainModel.php` — Contains API request logic (e.g., fetch post by slug) from the Nimble WordPress instance.
 - `preloader/mainView.php` — Handles output formatting (JSON response).
-- `components/` — Frontend components (e.g., Vue.js) that consume the API.
-- `config.js` — JavaScript config for frontend (API URL, site name, etc).
+- `components/` — Vue.js frontend components (HelloComponent, PostComponent).
+- `config.js` — JavaScript config for the frontend (API URL pointing to nimblenimble.com, site name).
+- `main.js` — Vue app entry point with router and layout (header, nav, footer).
+- `index.php` — HTML shell that loads Vue and the app.
 
 ## Usage
 
-- Make a GET request to `preloader/mainController.php?slug=your-post-slug` to fetch post data as JSON.
-- Example: `http://localhost/lab/front-wp/preloader/mainController.php?slug=hello-world`
+- The frontend fetches content from `https://nimblenimble.com/wp-json/wp/v2`.
+- To fetch a post server-side: `GET preloader/mainController.php?slug=your-post-slug`
+- Example: `https://nimblenimble.com/lab/front-wp/preloader/mainController.php?slug=servicos`
 
 ## Requirements
 
 - PHP 7.4+
-- WordPress with REST API enabled (default)
-- Web server (e.g., Apache via XAMPP)
+- WordPress with REST API enabled (nimblenimble.com)
+- Web server (e.g., Apache or Nginx)
 
 ## Customization
 
-- Adjust API URL in `mainModel.php` if your WordPress install is elsewhere.
-- Extend `mainModel.php` for more endpoints (e.g., pages, categories).
+- Adjust API URL in `config.js` (frontend) and `preloader/mainModel.php` (backend) if the WordPress instance changes.
+- Extend `mainModel.php` for more endpoints (pages, categories, custom post types).
+- Update `components/HelloComponent.js` to reflect homepage content changes.
 
 ## License
 
