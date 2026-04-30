@@ -3,7 +3,7 @@
 // Handles API request functions
 
 function get_post_by_slug($slug) {
-    $API_URL = 'http://localhost/wordpress/wp-json/wp/v2';
+    $API_URL = 'https://nimblenimble.com/wp-json/wp/v2';
     if ($slug) {
         $apiURL = "$API_URL/posts?slug=$slug";
         $response = file_get_contents($apiURL);
